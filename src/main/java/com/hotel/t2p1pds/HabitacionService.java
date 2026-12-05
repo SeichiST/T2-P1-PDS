@@ -16,6 +16,10 @@ public class HabitacionService {
         return habitacion.matches("^[1-3][0-9]{2}$");
     }
 
+    private boolean esNombreValido(String cliente) {
+        return cliente.chars().filter(Character::isLetter).count() >= 4;
+    }
+
     static final String MSG_DATOS_REQUERIDOS = "Debe ingresar los datos requeridos";
     static final String MSG_HABITACION = "Ingrese una habitación valida";
     static final String MSG_NOMBRE = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
@@ -31,9 +35,8 @@ public class HabitacionService {
         if (!esHabitacionValida(habitacion)) {
             return MSG_HABITACION;
         }
-        if (cliente.chars().filter(Character::isLetter).count() < 4) {
-            return MSG_NOMBRE;
-        }
+        if (!esNombreValido(cliente)) {
+            return MSG_NOMBRE; }
         return null;
     }
 
