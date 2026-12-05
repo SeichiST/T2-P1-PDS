@@ -18,6 +18,7 @@ public class HabitacionService {
 
     static final String MSG_DATOS_REQUERIDOS = "Debe ingresar los datos requeridos";
     static final String MSG_HABITACION = "Ingrese una habitación valida";
+    static final String MSG_NOMBRE = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
 
     public HabitacionService(FechaProvider fechaProvider) {
         this.fechaProvider = fechaProvider;
@@ -29,6 +30,9 @@ public class HabitacionService {
         }
         if (!esHabitacionValida(habitacion)) {
             return MSG_HABITACION;
+        }
+        if (cliente.chars().filter(Character::isLetter).count() < 4) {
+            return MSG_NOMBRE;
         }
         return null;
     }
