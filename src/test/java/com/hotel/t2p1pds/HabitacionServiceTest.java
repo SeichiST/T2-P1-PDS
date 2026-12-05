@@ -56,4 +56,13 @@ class HabitacionServiceTest {
         verify(fechaProvider).hoy();
     }
 
+    @Test
+    void test5_datosValidos_registroExitoso() {
+        when(fechaProvider.hoy()).thenReturn(LocalDate.of(2026, 12, 5));
+        HabitacionService service = new HabitacionService(fechaProvider);
+
+        String resultado = service.registrar("105", "Carlos", LocalDate.of(2026, 12, 6));
+
+        assertEquals("El registro ha sido exitoso", resultado);
+    }
 }
