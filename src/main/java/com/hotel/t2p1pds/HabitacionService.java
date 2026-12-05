@@ -28,6 +28,7 @@ public class HabitacionService {
     static final String MSG_HABITACION = "Ingrese una habitación valida";
     static final String MSG_NOMBRE = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
     static final String MSG_FECHA = "Debe ingresar una fecha valida";
+    static final String MSG_EXITO = "El registro ha sido exitoso";
 
     public HabitacionService(FechaProvider fechaProvider) {
         this.fechaProvider = fechaProvider;
@@ -46,7 +47,7 @@ public class HabitacionService {
         if (!esFechaValida(fechaReserva)) {
             return MSG_FECHA;
         }
-        return null;
+        return MSG_EXITO;
     }
 
 }
