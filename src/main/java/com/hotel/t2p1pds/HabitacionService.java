@@ -7,6 +7,7 @@ public class HabitacionService {
     private final FechaProvider fechaProvider;
 
     static final String MSG_DATOS_REQUERIDOS = "Debe ingresar los datos requeridos";
+    static final String MSG_HABITACION = "Ingrese una habitación valida";
 
     public HabitacionService(FechaProvider fechaProvider) {
         this.fechaProvider = fechaProvider;
@@ -17,6 +18,9 @@ public class HabitacionService {
                 || cliente == null || cliente.isBlank()
                 || fechaReserva == null) {
             return MSG_DATOS_REQUERIDOS;
+        }
+        if (!habitacion.matches("^[1-3][0-9]{2}$")) {
+            return MSG_HABITACION;
         }
         return null;
     }
