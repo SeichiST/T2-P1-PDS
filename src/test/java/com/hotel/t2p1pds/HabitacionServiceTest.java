@@ -25,4 +25,14 @@ class HabitacionServiceTest {
 
         assertEquals("Debe ingresar los datos requeridos", resultado);
     }
+
+    @Test
+    void test2_habitacionInvalida_muestraMensajeDeHabitacion() {
+        HabitacionService service = new HabitacionService(fechaProvider);
+
+        String resultado = service.registrar("405", "Carlos", LocalDate.of(2030, 1, 1));
+
+        assertEquals("Ingrese una habitación valida", resultado);
+    }
+
 }
