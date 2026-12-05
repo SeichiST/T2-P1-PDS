@@ -20,6 +20,10 @@ public class HabitacionService {
         return cliente.chars().filter(Character::isLetter).count() >= 4;
     }
 
+    private boolean esFechaValida(LocalDate fecha) {
+        return fecha.isAfter(fechaProvider.hoy());
+    }
+
     static final String MSG_DATOS_REQUERIDOS = "Debe ingresar los datos requeridos";
     static final String MSG_HABITACION = "Ingrese una habitación valida";
     static final String MSG_NOMBRE = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
@@ -39,7 +43,7 @@ public class HabitacionService {
         if (!esNombreValido(cliente)) {
             return MSG_NOMBRE;
         }
-        if (!fechaReserva.isAfter(fechaProvider.hoy())) {
+        if (!esFechaValida(fechaReserva)) {
             return MSG_FECHA;
         }
         return null;
