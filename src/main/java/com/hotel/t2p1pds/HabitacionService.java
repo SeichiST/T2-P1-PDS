@@ -6,6 +6,8 @@ public class HabitacionService {
 
     private final FechaProvider fechaProvider;
 
+    static final String MSG_DATOS_REQUERIDOS = "Debe ingresar los datos requeridos";
+
     public HabitacionService(FechaProvider fechaProvider) {
         this.fechaProvider = fechaProvider;
     }
@@ -14,7 +16,7 @@ public class HabitacionService {
         if (habitacion == null || habitacion.isBlank()
                 || cliente == null || cliente.isBlank()
                 || fechaReserva == null) {
-            return "Debe ingresar los datos requeridos";
+            return MSG_DATOS_REQUERIDOS;
         }
         return null;
     }
