@@ -44,4 +44,16 @@ class HabitacionServiceTest {
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
     }
 
+    @Test
+    void test4_fechaNoPosterior_muestraMensajeDeFecha() {
+        LocalDate hoy = LocalDate.of(2026, 12, 5);
+        when(fechaProvider.hoy()).thenReturn(hoy);
+        HabitacionService service = new HabitacionService(fechaProvider);
+
+        String resultado = service.registrar("105", "Carlos", hoy);
+
+        assertEquals("Debe ingresar una fecha valida", resultado);
+        verify(fechaProvider).hoy();
+    }
+
 }
