@@ -35,4 +35,13 @@ class HabitacionServiceTest {
         assertEquals("Ingrese una habitación valida", resultado);
     }
 
+    @Test
+    void test3_nombreCorto_muestraMensajeDeNombre() {
+        HabitacionService service = new HabitacionService(fechaProvider);
+
+        String resultado = service.registrar("105", "Ana", LocalDate.of(2030, 1, 1));
+
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+    }
+
 }
